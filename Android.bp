@@ -4,14 +4,10 @@
 
 soong_namespace {
     imports: [
-        "hardware/qcom-caf/sm8250",
-        "hardware/qcom-caf/wlan",
+        "device/xiaomi/apollo",
+        "hardware/qcom-caf/sm8250/audio",
         "hardware/xiaomi",
-        "vendor/qcom/opensource/commonsys-intf/display",
-        "vendor/qcom/opensource/commonsys/display",
-        "vendor/qcom/opensource/dataservices",
-        "vendor/qcom/opensource/display",
-        "hardware/qcom-caf/common/libqti-perfd-client",
+        "vendor/qcom/common/vendor/perf",
     ],
 }
 
@@ -17459,34 +17455,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.qti.hardware.fm@1.0",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.qti.hardware.fm@1.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "vendor.qti.hardware.mwqemadapter@1.0",
     owner: "xiaomi",
     strip: {
@@ -20534,9 +20502,6 @@ android_app_import {
     name: "CneApp",
     owner: "xiaomi",
     apk: "proprietary/vendor/app/CneApp/CneApp.apk",
-    required: [
-        "CneApp.libvndfwk_detect_jni.qti_symlink",
-    ],
     certificate: "platform",
     dex_preopt: {
         enabled: false,
@@ -22185,33 +22150,6 @@ cc_prebuilt_binary {
                 "libhidlbase",
                 "libhidltransport",
                 "libmlipay@1.1",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "msm_irqbalance",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/msm_irqbalance",
-            ],
-            shared_libs: [
-                "libcutils",
-                "libutils",
-                "liblog",
                 "libc++",
                 "libc",
                 "libm",
